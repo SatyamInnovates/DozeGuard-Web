@@ -12,6 +12,10 @@ const userEmail = document.getElementById("user-email");
 const logoutBtn = document.getElementById("logout-btn");
 
 
+
+
+
+
 async function checkUser() {
     const { data : {session}} = await supabase.auth.getSession();
 
