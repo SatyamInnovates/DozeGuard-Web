@@ -75,13 +75,13 @@ document.addEventListener("DOMContentLoaded", () => {
 const hero = document.querySelector('.hero');
 const actions = document.querySelector('.actions');
 
-actions.addEventListener('mouseenter', () => {
-    hero.classList.add('curve-active');
-});
+// actions.addEventListener('mouseenter', () => {
+//     hero.classList.add('curve-active');
+// });
 
-actions.addEventListener('mouseleave', () => {
-    hero.classList.remove('curve-active');
-});
+// actions.addEventListener('mouseleave', () => {
+//     hero.classList.remove('curve-active');
+// });
 
 
 const faqItems = document.querySelectorAll(".faq-item")
@@ -105,3 +105,54 @@ faqItems.forEach((item) => {
     lucide.createIcons();
 })
 
+const canvas = document.getElementById("wave");
+if (canvas) {
+    const ctx = canvas.getContext("2d");
+    const size = 2.5;
+    const dots = [[0,8,2,10], [12,4,14,6], [3,11,1,9], [15,7,13,5]];
+    const downloadButton = document.querySelector(".actions .btn-primary");
+    let isAnimating = false;
+    let frameId;
+
+    function draw(time = 0) {
+        const width = canvas.clientWidth;
+        const height = canvas.clientHeight;
+        if (canvas.width !== width || canvas.height !== height) {
+            canvas.width = width;
+            canvas.height = height;
+        }
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = "greenyellow";
+        const t = isAnimating ? time * 0.0004 : 0;
+        
+        for (let x = 0; x < canvas.width / size; x++) {
+            const middle = canvas.height / size / 2 + Math.sin(x * 0.02 + t) * 1.5;
+            const thick = 6 + Math.sin(x * 0.04 - t * 1.5) * 1.9;
+
+            for (let y = 0; y < canvas.height / size; y++) {
+                const glow = 1 - Math.abs(y - middle) / thick;
+                if (glow > (dots[y % 4][x % 4] + 0.5) / 16) {
+                    ctx.fillRect(x * size, y * size, size, size);
+                }
+            }
+        }
+
+        if (isAnimating) frameId = requestAnimationFrame(draw);
+    }
+
+    downloadButton?.addEventListener("mouseenter", () => {
+        if (isAnimating) return;
+        isAnimating = true;
+        frameId = requestAnimationFrame(draw);
+    });
+    downloadButton?.addEventListener("mouseleave", () => {
+        isAnimating = false;
+        cancelAnimationFrame(frameId);
+        draw();
+    });
+
+    draw();
+    window.addEventListener("resize", () => {
+        if (!isAnimating) draw();
+    });
+}
