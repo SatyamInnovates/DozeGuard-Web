@@ -139,3 +139,18 @@ if (canvas) {
 
     requestAnimationFrame(draw);
 }
+
+
+const storySteps = document.querySelectorAll(".story-step");
+const visuals = document.querySelectorAll(".visual");
+
+const watcher = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (!entry.isIntersecting) return;
+    const active = [...storySteps].indexOf(entry.target);
+    storySteps.forEach((s, i) => s.classList.toggle("active", i === active));
+    visuals.forEach((v, i) => v.classList.toggle("show", i === active));
+  });
+}, { rootMargin: "-50% 0px -50% 0px" });
+
+storySteps.forEach((s) => watcher.observe(s));
