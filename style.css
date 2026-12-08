@@ -29,9 +29,11 @@ body {
 
 #wave{
     display: block;
-    width: 100%;
-    height: 80px;
-    margin-top: 20px;
+    width: 90%;                  
+    margin: -350px auto 0;
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+    mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
 }
 .hero h1 {
     max-width: 900px;
@@ -478,7 +480,7 @@ body > * {
     display: flex;
     justify-content: center;
     gap: 12px;
-    margin: 30px auto;
+    margin: 30px auto 0;
 }
 
 .btn {
