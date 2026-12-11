@@ -156,3 +156,32 @@ const watcher = new IntersectionObserver((entries) => {
 }, { rootMargin: "-50% 0px -50% 0px" });
 
 storySteps.forEach((s) => watcher.observe(s));
+
+
+
+
+const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+const navLinks = document.getElementById("nav-links");
+
+mobileMenuBtn.addEventListener("click", () => {
+    const isOpen = navLinks.classList.toggle("active");
+
+    mobileMenuBtn.setAttribute("aria-expanded", isOpen);
+
+    mobileMenuBtn.innerHTML = isOpen
+        ? '<i data-lucide="x"></i>'
+        : '<i data-lucide="menu"></i>';
+
+    lucide.createIcons();
+});
+
+
+navLinks.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => {
+        navLinks.classList.remove("active");
+        mobileMenuBtn.setAttribute("aria-expanded", "false");
+
+        mobileMenuBtn.innerHTML = '<i data-lucide="menu"></i>';
+        lucide.createIcons();
+    });
+});
