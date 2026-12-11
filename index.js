@@ -105,11 +105,11 @@ faqItems.forEach((item) => {
     lucide.createIcons();
 })
 
-const canvas = document.getElementById("wave");
-if (canvas) {
+const size = 2.5;
+const dots = [[0,8,2,10], [12,4,14,6], [3,11,1,9], [15,7,13,5]];
+
+function setupWave(canvas) {
     const ctx = canvas.getContext("2d");
-    const size = 2.5;
-    const dots = [[0,8,2,10], [12,4,14,6], [3,11,1,9], [15,7,13,5]];
 
     function draw(time = 0) {
         const width = canvas.clientWidth;
@@ -121,7 +121,7 @@ if (canvas) {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         ctx.fillStyle = "greenyellow";
         const t = time * 0.0004;
-        
+
         for (let x = 0; x < canvas.width / size; x++) {
             const middle = canvas.height / size / 2 + Math.sin(x * 0.02 + t) * 1.5;
             const thick = 6 + Math.sin(x * 0.04 - t * 1.5) * 1.9;
@@ -139,6 +139,8 @@ if (canvas) {
 
     requestAnimationFrame(draw);
 }
+
+document.querySelectorAll(".wave").forEach(setupWave);
 
 
 const storySteps = document.querySelectorAll(".story-step");

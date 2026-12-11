@@ -11,6 +11,17 @@ body {
     position: relative;
 }
 
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: 
+            linear-gradient(to right , rgba(60, 200, 9, 0.08),transparent 30%),
+            linear-gradient(to left , rgba(3, 216, 236, 0.08), transparent 20%)
+}
+
 .hero {
     position: relative;
     margin-top: 100px;
@@ -25,14 +36,15 @@ body {
 
 
 
-#wave{
+.wave{
     display: block;
     width: 90%;                  
-    margin: -350px auto 0;
+    margin: -250px auto 0;
     pointer-events: none;
     -webkit-mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
     mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
 }
+
 .hero h1 {
     max-width: 900px;
     margin: 0;
@@ -288,6 +300,56 @@ body > * {
     }
 }
 
+/* .comparison {
+    padding-top: 300px;
+} */
+.dozeguard .comparison-item {
+    position: relative;
+}
+
+.dozeguard .comparison-item[data-tip]::after {
+    content: attr(data-tip);
+    position: absolute;
+    bottom: 100%;
+    left: 0;
+    width: max-content;
+    max-width: 260px;
+    padding: 8px 12px;
+    background: #07111b;
+    color: white;
+    font-size: 13px;
+    border: 1px solid #35e6a1;
+    border-radius: 8px;
+    box-shadow: 0 0 14px rgba(53,230,161,0.3);
+    opacity: 0;
+    transform: translateY(6px);
+    pointer-events: none;
+    transition: opacity .25s ease,transform .25s ease;
+    z-index: 10;
+}
+.dozeguard .comparison-item[data-tip]:hover::after {
+    opacity: 1;
+    transform: translateY(-6px);
+}
+
+
+.comparison-col h3 {
+    font-size: 28px;
+    margin: 0 0 24px;
+    text-align: center;
+}
+
+.comparison-col:last-child h3 {
+    color: greenyellow;
+}
+
+.section-heading {
+    padding: 80px;
+}
+
+.section-heading p {
+    font-size: 40px;
+}
 
 .comparison-card {
     display: grid;
@@ -295,11 +357,18 @@ body > * {
     gap: 40px;
     max-width: 950px;
     margin: auto;
-    padding: 35px;
+    height: 400px;
+}
+
+.comparison-side {
     background: linear-gradient(125deg, #000000, #31451d);
     border: 1px solid black;
     border-radius: 15px;
+    padding: 50px 35px;
+    min-height: 420px;   
 }
+
+
 
 .comparison-side h3 {
     font-size: 20px;
@@ -310,7 +379,8 @@ body > * {
     display: flex;
     align-items: center;
     gap: 10px;
-    margin: 20px 0;
+    margin: 26px 0;
+    
 }
 
 .comparison-item span {
@@ -325,9 +395,17 @@ body > * {
     font-weight: bold;
 }
 
+.h-highlight {
+    color: greenyellow;
+    text-align: left;
+    font-size: 280px;
+
+}
+
 .settings .comparison-item span {
     color: #ff6565;
     background: #ff65651a;
+
 }
 
 .dozeguard .comparison-item span {
@@ -335,15 +413,14 @@ body > * {
     background: rgba(122, 208, 139, 0.711);
 }
 
-.comparison-card {
+.comparison-card .dozeguard {
     box-shadow:
         0 0 15px #1cb605df,
         0 0 40px #189e00f8,
         0 0 80px #f0f80808;
-    transition: box-shadow .4s ease, border-color .4s ease;
 }
 
-.comparison-card:hover {
+.comparison-card .dozeguard:hover {
     box-shadow:
         0 0 20px #a8e63925,
         0 0 50px #a8e63920,
@@ -1349,6 +1426,11 @@ body {
     position: absolute;
     top: 24px;
     left: 16px;
+    background-color: greenyellow;
+    color: black;
+    display: inline-block;
+    border-radius: 5px;
+    padding: 10px;
 }
 
 .story-step.active {
@@ -1367,6 +1449,17 @@ body {
     background: #12160d;
     border: 1px solid #ffffff15;
     border-radius: 20px;
+    
+    animation: glow-pulse 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes glow-pulse {
+    from {
+        box-shadow: 0 0 7px rgba(53,230,161,0.4);
+    }
+    to {
+        box-shadow: 0 0 49px rgba(53,230,161,0.5);
+    }
 }
 
 .visual {
