@@ -1605,8 +1605,6 @@ body {
 
 
 
-
-
 @media (max-width: 760px){
     .navbar{
         position:relative;
@@ -1685,6 +1683,60 @@ body {
         grid-column: 1 / -1;
     }
 }
+
+
+
+.section-heading p { font-size: 30px; }
+.section-heading { padding: 50px 20px 0; }
+
+
+
+.comparison-side {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 36px 32px;
+    min-height: 340px;
+}
+
+
+.comparison-item {
+    margin: 0;
+    padding: 18px 0;
+    gap: 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+.comparison-item:last-child { border-bottom: none; }
+.comparison-item p {
+    margin: 0;
+    font-size: 16px;
+}
+
+.comparison-item span {
+    width: 30px;
+    height: 30px;
+    font-size: 16px;
+}
+.settings .comparison-item span {
+    color: #ff8080;
+    background: #ff65652a;
+}
+.dozeguard .comparison-item span {
+    color: #07111b;
+    background: #35e6a1;
+}
+
+.settings {
+    background: #0c0d0b;
+    border: 1px solid #ffffff14;
+}
+.settings .comparison-item p { color: #a5a69c; }
+
+
+.dozeguard {
+    border: 1px solid #35e6a1;
+}
+
 
 
 
