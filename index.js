@@ -110,6 +110,8 @@ const dots = [[0,8,2,10], [12,4,14,6], [3,11,1,9], [15,7,13,5]];
 
 function setupWave(canvas) {
     const ctx = canvas.getContext("2d");
+    const offset = Math.random() * 3000; 
+    const base = "greenyellow";
 
     function draw(time = 0) {
         const width = canvas.clientWidth;
@@ -119,18 +121,43 @@ function setupWave(canvas) {
             canvas.height = height;
         }
         ctx.clearRect(0, 0, canvas.width, canvas.height);
-        ctx.fillStyle = "greenyellow";
+
         const t = time * 0.0004;
+        const cols = canvas.width / size;
+        const rows = canvas.height / size;
+        const mid = rows / 2;
 
-        for (let x = 0; x < canvas.width / size; x++) {
-            const middle = canvas.height / size / 2 + Math.sin(x * 0.02 + t) * 1.5;
-            const thick = 6 + Math.sin(x * 0.04 - t * 1.5) * 1.9;
 
-            for (let y = 0; y < canvas.height / size; y++) {
+        const center = (((time + offset) * 0.0003) % 1.5 - 0.25) * cols;
+        const head = cols * 0.015;   
+        const tail = cols * 0.12;  
+
+        let current = base;
+        ctx.fillStyle = base;
+        for (let x = 0; x < cols; x++) {
+            const middle = mid + Math.sin(x * 0.02 + t) * 1.5;
+            const thick = 6 + Math.sin(x * 0.04 - t * 1.5) * 1.9; 
+
+            for (let y = 0; y < rows; y++) {
                 const glow = 1 - Math.abs(y - middle) / thick;
-                if (glow > (dots[y % 4][x % 4] + 0.5) / 16) {
-                    ctx.fillRect(x * size, y * size, size, size);
+                if (glow <= (dots[y % 4][x % 4] + 0.5) / 16) continue;
+
+  
+                const dist = x + (y - mid) * 1.5 - center;
+                let shine = dist <= 0
+                    ? Math.max(0, 1 + dist / tail)   
+                    : Math.max(0, 1 - dist / head);  
+                shine *= 0.8 + 0.2 * Math.sin(x * 3.1 + y * 5.7 + time * 0.02);
+
+                const color = shine > 0.03
+                    ? `rgb(${173 * (1 - shine * 1) | 0}, ${255 * (1 - shine * 1) | 0}, ${47 * (1 - shine * 1) | 0})`
+                    : base;
+
+                if (color !== current) {
+                    ctx.fillStyle = color;
+                    current = color;
                 }
+                ctx.fillRect(x * size, y * size, size, size);
             }
         }
 
