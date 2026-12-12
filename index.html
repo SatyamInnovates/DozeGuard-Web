@@ -9,6 +9,49 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <defs>
+            <radialGradient id="screenGlow" cx="50%" cy="45%" r="70%">
+                <stop offset="0%" stop-color="#3b5e14"/>
+                <stop offset="100%" stop-color="#0b1208"/>
+            </radialGradient>
+        </defs>
+
+        <symbol id="laptop-open" viewBox="0 0 140 100" stroke-linejoin="round" stroke-linecap="round">
+            <rect x="22" y="6" width="96" height="62" rx="6" fill="#1a2113" stroke="#b5ed45" stroke-width="2"/>
+            <rect x="28" y="12" width="84" height="50" rx="2" fill="url(#screenGlow)"/>
+            <circle cx="70" cy="9" r="1.2" fill="#b5ed45"/>
+            <path d="M70 24 L82 28 V38 C82 46 76 50 70 52 C64 50 58 46 58 38 V28 Z" fill="none" stroke="#b5ed45" stroke-width="2"/>
+            <path d="M64 38 L68 42 L76 32" fill="none" stroke="#b5ed45" stroke-width="2.5"/>
+            <path d="M8 70 H132 L125 82 Q124 85 120 85 H20 Q16 85 15 82 Z" fill="#222b18" stroke="#b5ed45" stroke-width="2"/>
+            <rect x="57" y="76" width="26" height="4" rx="2" fill="#0b1208"/>
+        </symbol>
+
+        <symbol id="laptop-closed" viewBox="0 0 140 80" stroke-linejoin="round">
+            <path d="M14 46 L44 64 V72 L14 54 Z" fill="#0e130a" stroke="#b5ed45" stroke-width="1.5"/>
+            <path d="M44 64 L130 40 V48 L44 72 Z" fill="#151b0f" stroke="#b5ed45" stroke-width="1.5"/>
+            <path d="M14 46 L100 24 L130 40 L44 64 Z" fill="#1f2916" stroke="#b5ed45" stroke-width="2"/>
+            <ellipse cx="72" cy="44" rx="8" ry="4" fill="#b5ed45" opacity=".9"/>
+            <circle cx="118" cy="46" r="2.2" fill="#b5ed45"/>
+        </symbol>
+    </svg>
+
+
+    <div class="floaters" aria-hidden="true">
+        
+        <svg class="float open"   style="--x:2%; --y:10%; --s:100px; --o:.5;  --b:0px;   --d:8s;  --delay:-2s; --r:-8deg"><use href="#laptop-open"/></svg>
+        <svg class="float closed" style="--x:7%; --y:33%; --s:75px;  --o:.25; --b:1.5px; --d:11s; --delay:-5s; --r:6deg"><use href="#laptop-closed"/></svg>
+        <svg class="float open"   style="--x:3%; --y:56%; --s:85px;  --o:.35; --b:.5px;  --d:9s;  --delay:-1s; --r:10deg"><use href="#laptop-open"/></svg>
+        <svg class="float closed" style="--x:8%; --y:80%; --s:70px;  --o:.22; --b:1.5px; --d:10s; --delay:-7s; --r:-5deg"><use href="#laptop-closed"/></svg>
+
+        <svg class="float closed r" style="--x:3%; --y:20%; --s:95px; --o:.45; --b:0px;   --d:9s;  --delay:-4s; --r:-6deg"><use href="#laptop-closed"/></svg>
+        <svg class="float open r"   style="--x:7%; --y:43%; --s:70px; --o:.25; --b:1.5px; --d:12s; --delay:-3s; --r:8deg"><use href="#laptop-open"/></svg>
+        <svg class="float closed r" style="--x:2%; --y:66%; --s:85px; --o:.35; --b:.5px;  --d:8s;  --delay:-6s; --r:-10deg"><use href="#laptop-closed"/></svg>
+        <svg class="float open r"   style="--x:6%; --y:86%; --s:65px; --o:.22; --b:1.5px; --d:10s; --delay:-8s; --r:5deg"><use href="#laptop-open"/></svg>
+    </div>
+
+
+
     <header class="navbar">
         <a href="/" class="nav-logo">
             DozeGuard<span>.</span>

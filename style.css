@@ -1738,6 +1738,49 @@ body {
 }
 
 
+.floaters {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.float {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: var(--s);
+    opacity: var(--o, 0.4);
+    filter: drop-shadow(0 0 8px rgba(181, 237, 69, 0.35)) blur(var(--b, 0px));
+    animation: drift-a var(--d) ease-in-out var(--delay) infinite alternate;
+    will-change: transform;
+}
+
+.float:nth-child(even) { animation-name: drift-b; }
+
+.float.open   { height: calc(var(--s) * 0.714); }
+.float.closed { height: calc(var(--s) * 0.571); }
+
+.float.r {
+    left: auto;
+    right: var(--x);
+}
+
+@keyframes drift-a {
+    0%   { transform: translate(0, 0)       rotate(var(--r)); }
+    50%  { transform: translate(14px, -22px) rotate(calc(var(--r) * -0.4)); }
+    100% { transform: translate(-10px, -40px) rotate(calc(var(--r) * -1)); }
+}
+
+@keyframes drift-b {
+    0%   { transform: translate(0, 0)        rotate(var(--r)); }
+    50%  { transform: translate(-16px, -18px) rotate(calc(var(--r) * 0.3)); }
+    100% { transform: translate(12px, -36px)  rotate(calc(var(--r) * -1)); }
+}
+
+@media (max-width: 1100px) { .floaters { display: none; } }
+@media (prefers-reduced-motion: reduce) { .float { animation: none; } }
 
 
 
