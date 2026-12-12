@@ -54,12 +54,7 @@ body::before {
     text-transform: uppercase;
 }
 
-.highlight {
-    color: #b5ed45;
-    font-family: Georgia, serif;
-    font-style: italic;
-    text-transform: none;
-}
+
 
 .hero h1 {
     max-width: 900px;
@@ -71,10 +66,28 @@ body::before {
 }
 
 .highlight {
-    color: #b5ed45;
-    font-family: Georgia, serif;
-    font-style: italic;
-    text-transform: none;
+    background: linear-gradient(
+        1120deg,
+        #b5ed45 40%,
+        #ffffff 50%,
+        #b5ed45 60%
+    );
+    background-size: 250% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    animation: shine 2s ease-in-out infinite;
+}
+
+@keyframes shine {
+    0% {background-position: 100% 0;}
+    50% {background-position: 0% 0;}
+    100% {background-position: 0% 0 ;}
+}
+
+@media (prefers-reduced-motion: reduce){
+    .highlight {animation: none;}
 }
 
 body > * {
@@ -1536,6 +1549,63 @@ body {
     cursor:pointer;
     padding: 8px;
 }
+
+.comparison .section-heading h2,.comparison .section-heading p {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity .7s ease,transform .7s ease;
+}
+
+.comparison .section-heading p {
+    transition-delay: .2s;
+}
+
+
+.comparison-item {
+    opacity: 0;
+    transition: opacity .6s ease,transform .6s ease;
+}
+
+.settings .comparison-item {
+    transform: translateX(-40px);
+}
+
+.dozeguard .comparison-item {
+    transform: translateX(-40px);
+}
+
+.comparison.show .section-heading h2,.comparison.show .section-heading p,.comparison.show .comparison-item{
+    opacity: 1;
+    transform: none;
+}
+
+
+.comparison.show .comparison-item:nth-of-type(1){
+    transition-delay: .4s;
+}
+
+.comparison.show .comparison-item:nth-of-type(2){
+    transition-delay: .6s;
+}
+
+.comparison.show .comparison-item:nth-of-type(3){
+    transition-delay: .8s;
+}
+
+.comparison.show .comparison-item:nth-of-type(4){
+    transition-delay: 1s;
+}
+@media(prefers-reduced-motion: reduce){
+    .comparison * {transition: none !important;}
+}
+
+
+
+
+
+
+
+
 
 @media (max-width: 760px){
     .navbar{

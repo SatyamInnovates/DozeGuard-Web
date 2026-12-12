@@ -185,3 +185,16 @@ navLinks.querySelectorAll("a").forEach(link => {
         lucide.createIcons();
     });
 });
+
+
+
+const comparison = document.querySelector(".comparison");
+
+new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("show");
+            observer.unobserve(entry.target);
+        }
+    });
+}, { threshold: 0 }).observe(comparison);
