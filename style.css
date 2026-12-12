@@ -35,15 +35,17 @@ body::before {
 }
 
 
-
-.wave{
+.wave {
     display: block;
-    width: 90%;                  
-    margin: -250px auto 0;
+    width: 90%;
+    height: 80px;
+    margin: 90px auto 60px;
     pointer-events: none;
     -webkit-mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
     mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
 }
+
+
 
 .hero h1 {
     max-width: 900px;
@@ -1600,9 +1602,13 @@ body {
 }
 
 
-
-
-
+.middle {
+    color: greenyellow;
+    font-size: 80px;
+    text-align: center;
+    padding: 40px;
+    margin-bottom: 350px;
+}
 
 
 @media (max-width: 760px){
@@ -1766,6 +1772,7 @@ body {
     left: auto;
     right: var(--x);
 }
+
 
 @keyframes drift-a {
     0%   { transform: translate(0, 0)       rotate(var(--r)); }
