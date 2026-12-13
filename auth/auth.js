@@ -12,8 +12,25 @@ const passwordInput = document.getElementById("password");
 const authSubmit = document.getElementById("auth-submit");
 const toggleAuth = document.getElementById("toggle-auth");
 const authMessage = document.getElementById("auth-message");
+const downloadLinks = document.querySelectorAll('a[href="/download/"]');
 
 let islogin = true;
+
+downloadLinks.forEach((link) => {
+    link.addEventListener("click", async (e) => {
+        e.preventDefault();
+
+        const { data: { session } } = await supabase.auth.getSession();
+
+        if (session) {
+            window.location.href = "/download/";
+            return;
+        }
+
+        authMessage.textContent = "Log in to download DozeGuard.";
+        emailInput.focus();
+    });
+});
 
 
 

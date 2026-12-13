@@ -1,3 +1,7 @@
+body.auth-checking {
+    visibility: hidden;
+}
+
 .download-header {
     display: flex;
     justify-content: space-between;
@@ -215,6 +219,137 @@
 }
 
 
+.download-card.coming-soon {
+    position: relative;
+    border-style: dashed;
+    opacity: .8;
+}
+
+.download-card.coming-soon .download-button {
+    pointer-events: none;
+    cursor: not-allowed;
+    filter: grayscale(1);
+    opacity: .5;
+}
+
+.soon-badge {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    padding: 4px 10px;
+    font-size: 11px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: #b5ed45;
+    background: #b5ed4515;
+    border: 1px solid #b5ed4540;
+    border-radius: 999px;
+}
+
+.soon-link {
+    display: inline-block;
+    margin-top: 12px;
+    font-size: 13px;
+    color: #b5ed45;
+    text-decoration: none;
+}
+
+.download-card {
+    position:relative;
+    transition: transform .3s ease, border-color .3s ease,box-shadown .3s ease-out;
+}
+
+.download-card:hover {
+    transform: translateY(-6px);
+    border-color: #8fcf3870;
+    box-shadow: 0 15px 40px #a8e63915;
+}
+
+.badge {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    padding: 4px 10px;
+    font-size: 11px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    border-radius: 999px;
+}
+.badge.tested   { color: #b5ed45; background: #b5ed4515; border: 1px solid #b5ed4540; }
+.badge.untested { color: #f0c24b; background: #f0c24b15; border: 1px solid #f0c24b40; }
+
+.package-type { font-family: monospace; color: #77796f; }
+
+
+.copy-btn {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 11px;
+    font: 700 11px/1 monospace;
+    letter-spacing: .04em;
+    color: #b5ed45;
+    background: #121a0d;
+    border: 1px solid #b5ed4560;
+    border-radius: 7px;
+    cursor: pointer;
+    opacity: .85;
+    transition: color .2s, background .2s, border-color .2s, box-shadow .2s, transform .2s;
+}
+
+.copy-btn::before {
+    content: "";
+    width: 9px;
+    height: 11px;
+    border: 1px solid currentColor;
+    border-radius: 2px;
+    box-shadow: 3px -3px 0 -1px #121a0d, 3px -3px 0 0 currentColor;
+}
+
+.install-card pre {
+    padding: 16px 70px 16px 18px;
+    background: #0b0e09;
+    border: 1px solid #ffffff12;
+    border-left: 3px solid #b5ed45;
+    border-radius: 10px;
+    overflow-x: auto;
+}
+.install-card pre code::before {
+    content: "$ ";
+    color: #b5ed45;
+}
+
+.install-card pre { position: relative; }
+
+
+.install-card pre:hover .copy-btn,
+.copy-btn:focus-visible { opacity: 1; }
+.copy-btn:hover {
+    color: #101509;
+    background: #b5ed45;
+    border-color: #b5ed45;
+    box-shadow: 0 0 18px #b5ed4540;
+    transform: translateY(-1px);
+}
+
+.copy-btn.copied {
+    color: #101509;
+    background: #b5ed45;
+    border-color: #b5ed45;
+    box-shadow: 0 0 14px #b5ed4550;
+}
+
+.copy-btn.copied::before {
+    width: 10px;
+    height: 6px;
+    border-width: 0 0 2px 2px;
+    border-radius: 0;
+    box-shadow: none;
+    transform: rotate(-45deg) translate(1px, -1px);
+}
 
 
 footer {
