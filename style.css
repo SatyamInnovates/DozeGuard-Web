@@ -1298,7 +1298,7 @@ body > * {
 
 .footer {
     position: relative;
-    padding: 70px 24px 25px;
+    padding: 0px 24px 25px;
     background: #080a06;
     border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
@@ -1989,6 +1989,38 @@ body {
 
 
 
+.footer { overflow: hidden; }
+
+.footer-wordmark {
+    text-align: center;
+    font-size: clamp(60px, 16vw, 240px);
+    font-weight: 800;
+    letter-spacing: -0.05em;
+    line-height: 0.8;
+    margin: 40px 0 -0.1em;
+    background: linear-gradient(to bottom, rgb(63, 185, 39), transparent 85%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    user-select: none;
+    pointer-events: none;
+}
+
+
+.footer { border-top: none; }
+
+.footer::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 10%;
+    right: 10%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #00ff37, transparent);
+    box-shadow: 0 0 20px #3ce703;
+}
+.cta { text-align: center; padding: 100px 20px 80px; }
+.cta h2 { font-size: clamp(30px, 5vw, 52px); line-height: 1.1; margin: 0 0 28px; }
 @media (max-width: 900px) {
     .small-features { grid-template-columns: repeat(2, 1fr); }
     .steps { grid-template-columns: 1fr; }
