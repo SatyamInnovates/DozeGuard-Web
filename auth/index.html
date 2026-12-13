@@ -8,6 +8,34 @@
     <link rel="stylesheet" href="auth.css">
 </head>
 <body>
+    <aside class="auth-side left" aria-hidden="true">
+        <div class="term">
+            <div class="term-bar"><i></i><i></i><i></i><span>terminal</span></div>
+            <div class="term-body">
+                <p class="t l1">$ dozeguard start 30</p>
+                <p class="t l2 ok">Session Started - 30 min</p>
+                <p class="t l3">$dozeguard status</p>
+                <p class="t 14 ok">Awake - lid mode on</p>
+                <p class="t 15">dozeguard stop</p>
+                <p class="t 16">Session ended - sleep restored</p>
+            </div>
+        </div>
+    </aside>
+
+    <aside class="auth-side right" aria-hidden="true">
+        <div class="proof">
+            <h4>Proof of work</h4>
+            <div class="proof-row good">
+                <strong>10 min</strong>
+                <span>Lid closed, DozeGuard on. The background loop never stopped.</span>
+            </div>
+            <div class="proof-row bad">
+                <strong>−2m 54s</strong>
+                <span>Lid closed, DozeGuard off. Time lost while the laptop slept.</span>
+            </div>
+        </div>
+    </aside>
+
 
     <header class="navbar">
         <a href="/" class="nav-logo">
@@ -21,6 +49,7 @@
         </nav>
     </header>
 
+    <div class="auth-bg" aria-hidden="true"></div>
     <main class="auth-container">
         <div class="auth-card">
 
