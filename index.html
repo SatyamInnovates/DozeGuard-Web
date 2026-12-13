@@ -277,77 +277,94 @@
                         <span>What is DozeGuard?</span>
                         <i data-lucide="plus"></i>
                     </button>
-
                     <div class="faq-answer">
-                        DozeGuard is a Linux desktop application that keeps your computer awake whenever you need it.
+                        A Linux app that keeps your laptop awake for as long as you choose, so downloads, builds and AI agents don't die when your laptop falls asleep.
                     </div>
                 </div>
 
                 <div class="faq-item">
                     <button class="faq-question">
-                        <span>How will it help me?</span>
+                        <span>Why not just change my system settings?</span>
                         <i data-lucide="plus"></i>
                     </button>
-
                     <div class="faq-answer">
-                        You can use it for long-running tasks while you focus on other things. Whether AI agents are working or a game is downloading, DozeGuard helps keep your system awake.
+                        Those settings change your laptop's behavior for good, so it also stays awake when you don't need it to. DozeGuard is temporary: start a session, and when it ends your normal power settings are back.
                     </div>
                 </div>
 
                 <div class="faq-item">
                     <button class="faq-question">
-                        <span>Is DozeGuard free and open source?</span>
+                        <span>Does it work with the lid closed?</span>
                         <i data-lucide="plus"></i>
                     </button>
-
                     <div class="faq-answer">
-                        Yes! DozeGuard is completely free and open source.
-                    </div>
-                </div>    
-
-                <div class="faq-item">
-                    <button class="faq-question">
-                        <span>Can DozeGuard keep my laptop awake when the lid is closed?</span>
-                        <i data-lucide="plus"></i>
-                    </button>
-
-                    <div class="faq-answer">
-                        Yes! DozeGuard is designed to support lid-closed operation, allowing your tasks to continue running without interruption.
-                    </div>
-                </div>      
-
-                <div class="faq-item">
-                    <button class="faq-question">
-                        <span>Can I still manually suspend or shut down my laptop?</span>
-                        <i data-lucide="plus"></i>
-                    </button>
-
-                    <div class="faq-answer">
-                        Absolutely! You remain in full control of your Linux system and can manually suspend or shut it down whenever you want.
+                        Yes, Lid Mode is built in. In my test, the laptop ran with its lid closed for 10 minutes and the background loop never stopped. With DozeGuard off, it slept within about 2 minutes. Results can vary with your hardware and firmware, and a closed laptop in a bag can get hot, so give it some air.
                     </div>
                 </div>
 
                 <div class="faq-item">
                     <button class="faq-question">
-                        <span>Does DozeGuard run in the background?</span>
+                        <span>Will my screen stay on?</span>
                         <i data-lucide="plus"></i>
                     </button>
-
                     <div class="faq-answer">
-                        Yes! DozeGuard runs in the background. A small icon appears in your system tray, allowing you to control it whenever you need.
+                        Not necessarily. Your screen can still dim, turn off or lock based on your desktop's settings. That doesn't mean your task stopped: the laptop itself stays awake while a session is active.
                     </div>
                 </div>
 
                 <div class="faq-item">
                     <button class="faq-question">
-                        <span>Does DozeGuard consume additional battery?</span>
+                        <span>Which Linux distros are supported?</span>
                         <i data-lucide="plus"></i>
                     </button>
-
                     <div class="faq-answer">
-                        DozeGuard is designed to use minimal system resources. It does not actively prevent the display from turning off; it only keeps the system awake when required. Battery consumption mainly depends on the applications and processes running during the session.
+                        Tested on Ubuntu, Fedora and Debian. Arch packages exist but haven't been tested yet. DozeGuard needs systemd-logind, so systems without it aren't supported.
                     </div>
                 </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Does it use more battery?</span>
+                        <i data-lucide="plus"></i>
+                    </button>
+                    <div class="faq-answer">
+                        A laptop that stays awake uses more power than one that sleeps, which is the point. DozeGuard itself is lightweight, and for safety it checks your battery, so it won't keep a nearly empty laptop awake.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Can I still put my laptop to sleep?</span>
+                        <i data-lucide="plus"></i>
+                    </button>
+                    <div class="faq-answer">
+                        DozeGuard only blocks sleep while a session is running. Stop the session any time from the app, the tray icon or the terminal, and your laptop sleeps normally again.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Does it run in the background?</span>
+                        <i data-lucide="plus"></i>
+                    </button>
+                    <div class="faq-answer">
+                        Yes. It sits in your system tray: yellow when idle, green while a session is running. Right-click the icon to manage or quit it.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Can I use it from the terminal?</span>
+                        <i data-lucide="plus"></i>
+                    </button>
+                    <div class="faq-answer">
+                        Yes. For example, "dozeguard start 30" starts a 30-minute session, and "dozeguard status" and "dozeguard stop" do what they say. The app is the easiest way, but the terminal works if the window or tray isn't available.
+                    </div>
+                </div>
+
+                </div>
+
+            </div>            
 
             </div>
         </div>
