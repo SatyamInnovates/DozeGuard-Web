@@ -1656,6 +1656,159 @@ body {
 
 #faq-head { font-size: clamp(30px, 4vw, 44px); }
 
+.faq-section {
+    position: relative;
+    overflow: hidden;
+}
+
+.wave-side {
+    position: absolute;
+    top: 0;
+    width: 120px;
+    height: 100%;
+    z-index: 0;
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+
+
+.wave-side.left  { left: 0; }
+.wave-side.right { right: 0; }
+
+.faq-container {
+    position: relative;
+    z-index: 1;
+}
+
+@media (max-width: 1000px) {
+    .wave-side { display: none; }
+}
+
+.btn-primary {
+    position: relative;
+}
+
+.btn-primary[data-tip]::after {
+    content: attr(data-tip);
+    position: absolute;
+    bottom: calc(100% + 14px);
+    left: 50%;
+    transform: translate(-50%, 6px);
+    width: max-content;
+    max-width: 240px;
+    padding: 8px 14px;
+    background: #07111b;
+    color: #fff;
+    font-size: 13px;
+    text-align: center;
+    border: 1px solid #35e6a1;
+    border-radius: 10px;
+    box-shadow: 0 0 14px rgba(53, 230, 161, 0.3);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .25s ease, transform .25s ease;
+}
+
+
+.btn-primary[data-tip]::before {
+    content: "";
+    position: absolute;
+    bottom: calc(100% + 9px);
+    left: 50%;
+    width: 10px;
+    height: 10px;
+    background: #07111b;
+    border-right: 1px solid #35e6a1;
+    border-bottom: 1px solid #35e6a1;
+    transform: translate(-50%, 6px) rotate(45deg);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .25s ease, transform .25s ease;
+}
+
+.btn-primary[data-tip]:hover::after {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+.btn-primary[data-tip]:hover::before {
+    opacity: 1;
+    transform: translate(-50%, 0) rotate(45deg);
+}
+
+
+@media (hover: none) {
+    .btn-primary[data-tip]::before,
+    .btn-primary[data-tip]::after { display: none; }
+}
+
+
+
+.btn-secondary {
+    position: relative;
+}
+
+.btn-secondary[data-tip]::after {
+    content: attr(data-tip);
+    position: absolute;
+    bottom: calc(100% + 14px);
+    left: 50%;
+    transform: translate(-50%, 6px);
+    width: max-content;
+    max-width: 240px;
+    padding: 8px 14px;
+    background: #07111b;
+    color: #fff;
+    font-size: 13px;
+    text-align: center;
+    border: 1px solid #35e6a1;
+    border-radius: 10px;
+    box-shadow: 0 0 14px rgba(53, 230, 161, 0.3);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .25s ease, transform .25s ease;
+}
+
+
+.btn-secondary[data-tip]::before {
+    content: "";
+    position: absolute;
+    bottom: calc(100% + 9px);
+    left: 50%;
+    width: 10px;
+    height: 10px;
+    background: #07111b;
+    border-right: 1px solid #35e6a1;
+    border-bottom: 1px solid #35e6a1;
+    transform: translate(-50%, 6px) rotate(45deg);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .25s ease, transform .25s ease;
+}
+
+.btn-secondary[data-tip]:hover::after {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+.btn-secondary[data-tip]:hover::before {
+    opacity: 1;
+    transform: translate(-50%, 0) rotate(45deg);
+}
+
+
+@media (hover: none) {
+    .btn-secondary[data-tip]::before,
+    .btn-secondary[data-tip]::after { display: none; }
+} 
+
+
+
+
+
+
+
 @media (max-width: 760px){
     .navbar{
         position:relative;
@@ -1898,6 +2051,7 @@ body {
         gap: 10px;
         text-align: center;
     }
+    .middle{font-size: 70px;}
 }
 
 @media (hover: none) {

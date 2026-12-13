@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
     <svg width="0" height="0" style="position:absolute" aria-hidden="true">
         <defs>
             <radialGradient id="screenGlow" cx="50%" cy="45%" r="70%">
@@ -113,11 +114,11 @@
     </p>
 
     <div class="actions">
-        <a href="/download/" class="btn btn-primary">
+        <a href="/download/" class="btn btn-primary"  data-tip="Yeah, do it. You won't regret it">
             Download DozeGuard <span>↗</span>
         </a>
 
-        <a href="#features" class="btn btn-secondary">
+        <a href="#features" class="btn btn-secondary" data-tip="Sure! Explore First">
             Explore features <span>→</span>
         </a>
     </div>
@@ -267,6 +268,8 @@
     </section>
 
     <section class="faq-section">
+    <canvas class="wave-v wave-side left"  data-phase="0"></canvas>
+    <canvas class="wave-v wave-side right" data-phase="2.5"></canvas>
 
         <h3 id="faq-head">FAQ</h3>
         <div class="faq-container">

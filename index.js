@@ -169,6 +169,49 @@ function setupWave(canvas) {
 
 document.querySelectorAll(".wave").forEach(setupWave);
 
+function drawVerticalWave(canvas) {
+    const ctx = canvas.getContext("2d");
+    const phase = Number(canvas.dataset.phase || 0);
+
+    function render() {
+        canvas.width = canvas.clientWidth;
+        canvas.height = canvas.clientHeight;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        // still gradient along the wave, no motion
+        const grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+        grad.addColorStop(0, "greenyellow");
+        grad.addColorStop(0.5, "#35e6a1");
+        grad.addColorStop(1, "greenyellow");
+        ctx.fillStyle = grad;
+
+        const cols = canvas.width / size;
+        const rows = canvas.height / size;
+
+        for (let y = 0; y < rows; y++) {
+            const middle = cols / 2 + Math.sin(y * 0.03 + phase) * 6;
+            const thick = 7 + Math.sin(y * 0.05 - phase) * 2.5;
+
+            for (let x = 0; x < cols; x++) {
+                const glow = 1 - Math.abs(x - middle) / thick;
+                if (glow > (dots[y % 4][x % 4] + 0.5) / 16) {
+                    ctx.fillRect(x * size, y * size, size, size);
+                }
+            }
+        }
+    }
+
+    render();
+    new ResizeObserver(render).observe(canvas);
+}
+
+document.querySelectorAll(".wave-v").forEach(drawVerticalWave);
+
+
+
+
+
+
 
 const storySteps = document.querySelectorAll(".story-step");
 const visuals = document.querySelectorAll(".visual");
@@ -225,3 +268,4 @@ new IntersectionObserver((entries, observer) => {
         }
     });
 }, { threshold: 0 }).observe(comparison);
+
