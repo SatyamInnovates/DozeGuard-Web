@@ -1658,7 +1658,24 @@ body {
 
 .faq-section {
     position: relative;
-    overflow: hidden;
+    overflow: hidden;   
+}
+
+.faq-section::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 10%;
+    right: 10%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #4de40c, transparent);
+
+}
+
+.faq-section {
+    background:
+        radial-gradient(ellipse 55% 180px at 50% 0, rgba(77, 228, 12, 0.25), transparent 75%),
+        #020601;
 }
 
 .wave-side {
@@ -1679,6 +1696,7 @@ body {
 .faq-container {
     position: relative;
     z-index: 1;
+    
 }
 
 @media (max-width: 1000px) {
@@ -1690,6 +1708,7 @@ body {
 }
 
 .btn-primary[data-tip]::after {
+    
     content: attr(data-tip);
     position: absolute;
     bottom: calc(100% + 14px);
@@ -1942,6 +1961,7 @@ body {
 }
 
 
+
 .floaters {
     position: fixed;
     inset: 0;
@@ -2016,7 +2036,7 @@ body {
     left: 10%;
     right: 10%;
     height: 1px;
-    background: linear-gradient(90deg, transparent, #00ff37, transparent);
+    background: linear-gradient(90deg, transparent, #4de40c, transparent);
     box-shadow: 0 0 20px #3ce703;
 }
 .cta { text-align: center; padding: 100px 20px 80px; }
@@ -2026,6 +2046,7 @@ body {
     .steps { grid-template-columns: 1fr; }
     .timeline-line { display: none; }
 }
+
 
 .game-section {
     max-width: 1050px;
