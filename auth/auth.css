@@ -183,6 +183,46 @@ body {
 
 }
 
+
+.guest-hint {
+    margin-top: 28px;
+    padding: 20px 10px;
+    font-size: 12px;
+    line-height: 1.6;
+    color: #b3b5a9;
+    text-align: center;
+    background: #091205;
+    border: 4px dashed #09d22d60;
+    border-radius: 10px;
+}
+
+.guest-hint code {
+    color: rgb(52, 200, 22);
+}
+.guest-hint button {
+    display: block;
+    margin: 8px auto 0;
+    padding: 6px 12px;
+    color: rgb(151, 216, 19);
+    background: transparent;
+    border: 1px solid #42ea0f60;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+
+.guest-hint button:hover { background: #b5ed4515; }
+
+
+
+
+
+
+
+
+
+
+
 @media (max-width: 520px) {
     body { padding: 12px; }
     .navbar { width: calc(100% - 24px); padding: 0 16px; }

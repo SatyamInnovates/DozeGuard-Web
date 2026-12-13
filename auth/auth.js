@@ -17,7 +17,7 @@ let islogin = true;
 
 
 
-// s
+
 
 authForm.addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -79,4 +79,9 @@ toggleAuth.addEventListener("click", () => {
     authMessage.textContent = "";
 });
 
+
+document.getElementById("fill-guest").addEventListener("click",() => {
+    document.querySelector('input[type="email"]').value = "guest@dozeguard.com";
+    document.querySelector('input[type="password"]').value = "DozeGuard";
+})
 
